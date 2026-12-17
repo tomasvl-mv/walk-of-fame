@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Walk of Fame</title>
+<link rel="stylesheet" href="deck.css">
+</head>
+<body>
+<div id="stage">
+  <!-- 0 cover -->
+  <section id="cover" class="layer">
+    <img src="assets/cover.jpg" alt="">
+    <div class="cover-text">
+      <h1>Walk of Fame</h1>
+      <p>Locomotion Ratings and Yearling Selection: Lessons from U.S. Sales</p>
+    </div>
+    <div id="loading">loading videos&hellip;</div>
+  </section>
+
+  <!-- 1-4 pre-rendered intro videos -->
+  <div id="intro" class="layer"></div>
+  <div id="counter" class="layer"><div class="count"><span id="uniN">30</span><small>yearling walk videos</small></div></div>
+  <div id="msg" class="layer"><div class="band"><span id="msgT"></span></div></div>
+
+  <!-- white paper with everything after the grid -->
+  <section id="paper" class="layer">
+    <img class="paperbg" src="assets/paper.png" alt="">
+    <header id="hdr"><div class="kicker" id="hdrKicker">Stake winner&rsquo;s locomotion features</div><div class="title" id="hdrTitle"></div></header>
+
+    <div id="pairLbl" class="sec">
+      <div class="plbl" id="lblA">Horse A</div><div class="plbl" id="lblB">Horse B</div>
+    </div>
+
+    <div id="vars" class="sec">
+      <div class="vsub" id="varSub"></div>
+      <div class="vbox" id="vbA"><span class="chip">Horse A</span></div>
+      <div class="vbox" id="vbB"><span class="chip">Horse B</span></div>
+      <div class="vbar" id="vbar"></div>
+    </div>
+
+    <div id="lr" class="sec">
+      <div class="lrsub">Two yearlings from the same sale, Keeneland September 2021. One cost twice as much as the other.</div>
+      <div class="lrcol" id="lrA">
+        <div class="lrname"><span>Horse A =</span> <b>Hollywoodland</b></div>
+        <div class="lrbar"><div class="track"></div><div class="mk"><div class="box"><span class="n">0</span><small>rating /100</small></div><div class="tri"></div></div><div class="dot"></div>
+          <div class="ends"><span>0</span><span>Locomotion Rating</span><span>100</span></div></div>
+        <div class="lrfacts"><div><span>Price</span> <b>$500,000</b></div><div class="rec bad">8 starts &middot; 0 wins</div></div>
+      </div>
+      <div class="lrcol" id="lrB">
+        <div class="lrname"><span>Horse B =</span> <b>Arabian Knight</b></div>
+        <div class="lrbar"><div class="track"></div><div class="mk"><div class="box"><span class="n">0</span><small>rating /100</small></div><div class="tri"></div></div><div class="dot"></div>
+          <div class="ends"><span>0</span><span>Locomotion Rating</span><span>100</span></div></div>
+        <div class="lrfacts"><div><span>Price</span> <b>$250,000</b></div><div class="rec good">6 starts &middot; 3 wins &middot; won the Pacific Classic (G1)</div></div>
+      </div>
+    </div>
+
+    <div id="price" class="sec">
+      <div class="psub">For similar market prices, our <b>Locomotion Rating</b> helps select the most successful yearlings.</div>
+      <div id="chart"></div>
+    </div>
+
+    <div id="price2" class="sec">
+      <div class="psub">Seen from the side <b>and from the rear</b>: for similar market prices, good walkers win graded races two to five times as often.</div>
+      <div id="chart2"></div>
+      <div class="pnote">Yearlings born 2016&ndash;2022 with a walk video. Good / poor = rating above / below 50 on both the side and the rear view (horses good on one view and poor on the other not shown).</div>
+    </div>
+
+    <div id="ficha_hw" class="sec"></div>
+    <div id="ficha_ak" class="sec"></div>
+    <div id="ficha_sands" class="sec"></div>
+    <div id="ficha_locked" class="sec"></div>
+
+    <div id="race" class="sec">
+      <div class="rintro" id="rintro1">So far, everything was measured <b>at the sale</b>.</div>
+      <div class="rintro" id="rintro2">What happens once they <b>start racing</b>?</div>
+      <div class="rsub" id="rsub">Speed figures arrive. <b>The walk&rsquo;s edge stays.</b></div>
+      <svg id="rail" viewBox="0 0 1920 1080"></svg>
+    </div>
+
+    <div id="zoom" class="sec">
+      <div class="rsub" id="zsub">After five races: <b>the less a horse has proven over a distance, the more its walk tells you.</b></div>
+      <svg id="zsvg" viewBox="0 0 1920 1080"></svg>
+      <div class="call" id="call1"><h4>Everyone starts them short</h4><p><b>8&nbsp;in&nbsp;10</b> debuts are sprints.</p></div>
+      <div class="call" id="call2"><h4>The walk says who to step up</h4><p>Stepped up to graded company, <b>1 in 3</b> good walkers win one. Poor walkers: <b>1 in 7</b>.</p></div>
+    </div>
+  </section>
+
+  <!-- the two example horses (above the paper) -->
+  <div id="pairs" class="layer"></div>
+  <canvas id="fx" class="layer"></canvas>
+  <div id="hint">&larr; &rarr; / click &nbsp;&middot;&nbsp; F fullscreen</div>
+  <div id="pager"></div>
+</div>
+<script src="data/pair.js"></script>
+<script src="data/fichas.js"></script>
+<script>window.NO_RACE = true;</script>
+<script src="deck.js"></script>
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<base href="../">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Walk of Fame</title>
+<link rel="stylesheet" href="locomotion/deck.css?v=202612162117">
+<link rel="stylesheet" href="locomotion/deck_fj.css?v=202612162117">
+<link rel="stylesheet" href="locomotion/deck_v30.css?v=202612162117">
+</head>
+<body>
+<div id="stage">
+  <!-- 0 cover -->
+  <section id="cover" class="layer">
+    <img src="assets/cover.jpg" alt="">
+    <div class="cover-text">
+      <h1>Walk of Fame</h1>
+      <p>Locomotion Ratings and Yearling Selection: Lessons from U.S. Sales</p>
+    </div>
+    <div id="loading">loading videos&hellip;</div>
+  </section>
+
+  <!-- pre-rendered intro videos + live colours / keypoints of the 30 on top (v30) -->
+  <div id="intro" class="layer"></div>
+  <canvas id="ifx" class="layer"></canvas>
+  <div id="counter" class="layer"><div class="count"><span id="uniN">30</span></div></div>
+  <div id="msg" class="layer"><div class="band"><span id="msgT"></span></div></div>
+
+  <!-- white paper with everything after the grid -->
+  <section id="paper" class="layer">
+    <img class="paperbg" src="assets/paper.png" alt="">
+    <header id="hdr"><div class="kicker" id="hdrKicker"></div><div class="title" id="hdrTitle"></div></header>
+
+    <!-- the two horses: side, rear and front -->
+    <div id="horses" class="sec">
+      <div class="hlbl" id="hlA">Horse A</div><div class="hlbl" id="hlB">Horse B</div>
+      <div class="hbox" id="hbA_side"><span class="chip">Side</span></div>
+      <div class="hbox" id="hbA_rear"><span class="chip">Rear</span></div>
+      <div class="hbox" id="hbA_front"><span class="chip">Front</span></div>
+      <div class="hbox" id="hbB_side"><span class="chip">Side</span></div>
+      <div class="hbox" id="hbB_rear"><span class="chip">Rear</span></div>
+      <div class="hbox" id="hbB_front"><span class="chip">Front</span></div>
+    </div>
+
+    <!-- the four variables (+ the reach distribution) -->
+    <div id="vars" class="sec">
+      <div class="vsub" id="varSub"></div>
+      <div class="vsub dsub" id="distSub"></div>
+      <div class="vbox" id="vbA"><span class="chip">Horse A</span></div>
+      <div class="vbox" id="vbB"><span class="chip">Horse B</span></div>
+      <div class="vbar" id="vbar"></div>
+    </div>
+
+    <!-- v59: hip travel x croup symmetry (drawn on the canvas) -->
+    <div id="compass" class="sec">
+      <div class="vsub" id="cmpSub">What if a yearling moves its hips a lot but unevenly &mdash; or evenly, but very little?</div>
+      <div class="cmpcap" id="cmpCap"></div>
+    </div>
+
+    <!-- Locomotion Rating built up variable by variable -->
+    <div id="lr" class="sec">
+      <div class="lrsub" id="lrSub"></div>
+      <div class="lrcol" id="lrA"></div>
+      <div class="lrcol" id="lrB"></div>
+    </div>
+
+    <!-- price groups, Locomotion Rating -->
+    <div id="price" class="sec">
+      <div class="psub">For similar market prices, our <b>Locomotion Rating</b> helps select the most successful yearlings.</div>
+      <div id="chartL" class="pchart"></div>
+      <div class="pnote">Yearlings born 2016&ndash;2022 with a walk video. Low / high = Locomotion Rating below / above 50.</div>
+    </div>
+
+    <!-- card of Horse B -->
+    <div id="ficha_B" class="sec"></div>
+
+    <!-- Conformation, then Conformation + Locomotion -->
+    <div id="priceC" class="sec">
+      <div class="psub" id="psubC"></div>
+      <div id="chartC" class="pchart"></div>
+      <div class="pnote" id="pnoteC"></div>
+    </div>
+  </section>
+
+  <!-- the two horses' clips (above the paper) -->
+  <div id="pairs" class="layer"></div>
+  <canvas id="fx" class="layer"></canvas>
+
+  <!-- closing line -->
+  <section id="closing" class="layer"><div class="cl1" id="cl1"></div><div class="cl2" id="cl2"></div></section>
+  <div id="hint">&larr; &rarr; / click &nbsp;&middot;&nbsp; F fullscreen</div>
+  <div id="pager"></div>
+</div>
+<script src="locomotion/data/pair.js?v=202612162117"></script>
+<script src="locomotion/data/fj.js?v=202612162117"></script>
+<script src="locomotion/data/live.js?v=202612162117"></script>
+<script src="locomotion/data/rearkp.js?v=202612162117"></script>
+<script src="locomotion/data/compass.js?v=202612162117"></script>
+<script src="locomotion/deck.js?v=202612162117"></script>
+</body>
+</html>

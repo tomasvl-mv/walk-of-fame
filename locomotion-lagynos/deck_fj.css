@@ -1,0 +1,84 @@
+/* deck_fj (14/12/2026): additions on top of deck.css (the locomotion deck's stylesheet) */
+html,body{touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
+body.mobile #hint{font-size:26px;color:rgba(255,255,255,.75)}
+
+/* 7 the two horses: side (big), rear and front */
+.hlbl{position:absolute;top:226px;font-size:34px;font-weight:700;color:var(--navy);opacity:0;transform:translateY(8px);transition:opacity .6s .5s,transform .6s .5s}
+#hlA{left:84px}#hlB{left:996px}
+.hlbl .hprice{font-weight:500;color:#5a6478}
+#horses.on .hlbl{opacity:1;transform:none}
+.hbox{position:absolute;overflow:hidden;border-radius:6px;box-shadow:0 6px 24px rgba(10,30,60,.12);background:#0a0f18;opacity:0;transition:opacity .7s var(--ease)}
+.hbox video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hbox .chip{font-size:20px;padding:3px 10px}
+#horses.on .hbox{opacity:1}
+#hbA_side,#hbB_side{top:282px;width:840px;height:472px;background:transparent;box-shadow:none}
+#hbA_side{left:84px}#hbB_side{left:996px}
+#hbA_rear,#hbA_front,#hbB_rear,#hbB_front{top:772px;width:412px;height:232px}
+#hbA_rear{left:84px}#hbA_front{left:512px}#hbB_rear{left:996px}#hbB_front{left:1424px}
+#horses.on #hbA_rear,#horses.on #hbB_rear{transition-delay:.5s}
+#horses.on #hbA_front,#horses.on #hbB_front{transition-delay:.8s}
+#hbA_side .chip,#hbB_side .chip{z-index:30}
+
+/* price charts (one class for every chart) */
+.pchart{position:absolute;left:150px;top:300px;width:1620px;height:720px}
+.pchart .ax{position:absolute;left:110px;top:30px;width:1480px;height:600px;border-left:2px solid #555;border-bottom:2px solid #555}
+.pchart .yl{position:absolute;left:-74px;width:64px;text-align:right;font-size:18px;color:#555;transform:translateY(-50%)}
+.pchart .gl{position:absolute;left:0;width:100%;border-top:1px solid #eceff3}
+.pchart .ytitle{position:absolute;left:-128px;top:300px;transform:rotate(-90deg) translateX(-50%);transform-origin:0 0;font-size:20px;color:#666;white-space:nowrap}
+.pchart .sep{position:absolute;top:0;height:100%;border-left:2px dashed #8a8f99;opacity:0;transition:opacity .6s}
+.pchart .grp{position:absolute;top:-48px;width:493px;text-align:center;font-weight:700;font-size:30px;color:var(--navy);opacity:0;transition:opacity .6s}
+.pchart .bar{position:absolute;bottom:0;width:150px;height:0;transition:height 1.1s var(--ease)}
+.pchart .val{position:absolute;width:150px;text-align:center;font-size:25px;color:#444;opacity:0;transition:opacity .5s,bottom 1.1s var(--ease);bottom:0}
+.pchart .xl{position:absolute;top:612px;width:150px;text-align:center;font-size:24px;color:#444}
+.pchart .mult{position:absolute;width:150px;text-align:center;font-size:30px;font-weight:700;color:var(--gold);opacity:0;transition:opacity .6s,bottom 1.1s var(--ease)}
+.pchart.on .mult,.pchart.on .sep,.pchart.on .grp,.pchart.on .val{opacity:1}
+.psub{width:1750px;transition:opacity .35s}
+.psub.swap{opacity:0}
+
+/* cards: three panels */
+.f3{position:absolute;top:262px;width:560px}
+.f3h{font-size:23px;font-weight:700;color:var(--navy);margin-bottom:10px;display:flex;align-items:center;gap:10px;white-space:nowrap}
+.f3h .fpill{font-size:20px}
+.f3m{position:relative;width:560px;height:315px;overflow:hidden;border-radius:6px;box-shadow:0 6px 24px rgba(10,30,60,.12);background:#0a0f18}
+.f3m video,.f3m img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
+.f3 .frows{margin-top:10px}
+.f3 .frow{height:29px;font-size:17px}
+.f3 .fl{width:205px;white-space:nowrap}
+.f3 .ft{width:225px;height:12px}
+.f3 .fb{height:12px}
+.f3 .fc{top:-6px;height:24px}
+.f3 .fv{width:130px;font-size:17px}
+.f3s{margin:6px 0 0 205px;width:225px;display:flex;justify-content:space-between;font-size:12px;color:#888}
+.fnote{position:absolute;left:84px;bottom:18px;font-size:16px;color:#999}
+
+/* 15/12: Conformation -> Conformation + Locomotion: new colours + the Conformation-only bars as dashed outlines */
+.pchart .bar{transition:height 1.1s var(--ease),background .9s var(--ease)}
+.pchart .ghost{position:absolute;bottom:0;width:150px;box-sizing:border-box;border:2px dashed #8a93a6;border-bottom:none;opacity:0;transition:opacity .8s .2s}
+.pchart .ghost.on{opacity:1}
+.pchart .leg{position:absolute;right:30px;top:684px;display:flex;gap:28px;font-size:21px;color:#555;opacity:0;transition:opacity .8s .6s}
+.pchart .leg.on{opacity:1}
+.pchart .leg span{display:flex;align-items:center;gap:6px}
+.pchart .sw{display:inline-block;width:20px;height:20px}
+.pchart .ghostsw{border:2px dashed #8a93a6;box-sizing:border-box}
+
+/* 15/12: Side + Rear -> Locomotion Rating line on the rating slide */
+.lrfacts .comb{font-size:27px;color:#555;margin-bottom:6px}
+.lrfacts .comb b{color:var(--navy)}
+#lr .pnote{opacity:0;transition:opacity .6s}
+#lr.facts .pnote{opacity:1}
+/* 15/12: room for the Side + Rear line and the note: facts higher and smaller; card header line smaller (it now carries the ratings) */
+#lr .lrfacts{top:662px;font-size:26px;line-height:1.4}
+#lr .lrfacts .comb{font-size:25px}
+#ficha_A .psub,#ficha_B .psub{font-size:24px}
+/* 15/12 (y max 8 %): the tall bar reaches the top -> chart 30 px lower and group titles higher, so "x2.6" does not hit "Over $200K" */
+.pchart{top:330px}
+.pchart .grp{top:-74px}
+
+/* 15/12 (user): the card's two overall ratings at the bottom */
+.frat{position:absolute;top:912px;width:760px;height:140px}
+.frat .frl{position:absolute;left:0;top:0;font-size:24px;font-weight:700;color:var(--navy)}
+.frat .frt{position:absolute;left:0;top:92px;width:760px;height:14px;border-radius:7px;background:linear-gradient(90deg,#d64840 0%,#e89628 50%,#40aa5a 100%)}
+.frat .frm{position:absolute;left:0;top:38px;width:0;opacity:0;transition:left 1.2s var(--ease),opacity .4s}
+.frat .frm span{position:absolute;left:0;top:0;transform:translateX(-50%);background:#fff;border:3px solid;border-radius:8px;padding:0 12px;font-size:30px;font-weight:800;line-height:40px}
+.frat .frm i{position:absolute;left:-12px;top:47px;width:18px;height:18px;border-radius:50%;background:#fff;border:4px solid #1b2230}
+.frat .fre{position:absolute;left:0;top:112px;width:760px;display:flex;justify-content:space-between;font-size:17px;color:#6b7385}

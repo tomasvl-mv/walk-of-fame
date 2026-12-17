@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en"><head>
+<meta name="robots" content="noindex"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Walk of Fame · Appendix</title>
+<!-- 16/12/2026 (user): appendix v2 = the deck's variable slides for the 9 other variables: same layout (Horse A left, Horse B right,
+     960x800 clips with the live chart below, percentile bar), same two clicks per variable (clips run; then the markers on the bar).
+     Clips: comp_apendice\apx_<var>.py -> apx_v2\media; built into apx_site2\ by armar_apx_v2.py -->
+<style>
+@font-face{font-family:"CMU";src:url(fonts/cmunrm.woff);font-weight:400}
+@font-face{font-family:"CMU";src:url(fonts/cmunbx.woff);font-weight:700}
+@font-face{font-family:"CMU";src:url(fonts/cmunti.woff);font-weight:400;font-style:italic}
+@font-face{font-family:"Montserrat";src:url(fonts/Montserrat-SemiBold.ttf);font-weight:600}
+@font-face{font-family:"Montserrat";src:url(fonts/Montserrat-Bold.ttf);font-weight:700}
+:root{--navy:#0b2b55;--ink:#0b2b55;--mute:#6b7690;--ease:cubic-bezier(.65,0,.35,1)}
+html,body{margin:0;height:100%;background:#000;overflow:hidden;font-family:"CMU",Georgia,serif;color:var(--ink);user-select:none;cursor:default}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;background:#fff}
+#paperbg{position:absolute;inset:0;width:100%;height:100%}
+#hdr{position:absolute;left:82px;top:44px;width:1300px}
+#hdr .kicker{font-size:24px;font-style:italic;color:var(--mute)}
+#hdr .title{font-size:50px;font-weight:700;margin-top:6px;transition:opacity .35s,transform .35s}
+#hdr .title.swap{opacity:0;transform:translateY(-10px)}
+.vsub{position:absolute;left:84px;top:216px;width:1750px;font-size:27px;color:#333;transition:opacity .4s}
+.vbox{position:absolute;top:268px;width:800px;height:667px;overflow:hidden;border-radius:6px;box-shadow:0 6px 24px rgba(10,30,60,.12);background:#fff;transition:opacity .5s}
+#vbA{left:140px}#vbB{left:980px}
+.vbox video{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover}
+.chip{position:absolute;left:12px;top:10px;z-index:3;background:rgba(255,255,255,.94);color:var(--navy);font-weight:700;font-size:24px;padding:4px 12px;border-radius:6px;white-space:nowrap}
+.chip small{display:block;font-size:17px;font-weight:400;color:var(--mute);max-height:0;overflow:hidden;transition:max-height .5s var(--ease)}
+.chip.who small{max-height:30px}
+.chip .nm{font-weight:700;opacity:0;transition:opacity .5s}
+.chip.who .nm{opacity:1}
+/* percentile bar (= deck_v30.css .vbar) */
+.vbar{position:absolute;left:210px;top:938px;width:1500px;height:144px}
+.vbar .vt{position:absolute;left:75px;top:88px;width:1350px;height:12px;border-radius:6px;background:linear-gradient(90deg,#d64840 0%,#e89628 50%,#40aa5a 100%)}
+.vbar .vtk{position:absolute;top:76px;width:4px;height:36px;margin-left:-2px;background:#1b2230}
+.vbar .vtl{position:absolute;top:118px;font-size:19px;color:#6b7385;white-space:nowrap;transform:translateX(-50%)}
+.vbar .vtl.end{transform:translateX(-100%)}
+.vbar .vmk{position:absolute;top:80px;width:28px;height:28px;margin-left:-14px;border-radius:50%;background:#fff;border:3px solid #1b2230;box-sizing:border-box;
+  font:800 15px/22px Arial,sans-serif;text-align:center;color:#1b2230;opacity:0;transform:scale(.3);transition:opacity .35s,transform .45s cubic-bezier(.3,1.6,.5,1)}
+.vbar .vmk.on{opacity:1;transform:none}
+.vbar .vph{position:absolute;top:44px;font-size:21px;font-weight:700;color:#1b2230;white-space:nowrap;opacity:0;transition:opacity .5s .25s}
+.vbar .vph.on{opacity:1}
+/* cover */
+#cov{position:absolute;inset:0;transition:opacity .5s}
+#cov .lead{position:absolute;left:84px;top:216px;width:1500px;font-size:30px;line-height:1.4;color:#333}
+#cov .cols{position:absolute;left:84px;top:350px;display:flex;gap:140px}
+#cov h4{margin:0 0 12px;font:700 19px Montserrat,Arial;letter-spacing:.16em;color:var(--mute)}
+#cov a{display:block;font-size:36px;line-height:1.6;color:var(--navy);cursor:pointer}
+#cov a:hover{color:#1f9d6b}
+#cov a span{color:var(--mute);font-size:26px;margin-right:12px}
+#cov .leg{position:absolute;left:84px;top:930px;font-size:26px;color:#333}
+#cov .leg b.r{color:#d64840}#cov .leg b.g{color:#1f9d6b}
+.hide{opacity:0;pointer-events:none}
+#pg{position:absolute;right:40px;bottom:14px;font:600 15px Montserrat,Arial;color:#9aa3b2}
+</style></head><body>
+<div id="stage">
+ <img id="paperbg" src="paper.png" alt="">
+ <header id="hdr"><div class="kicker" id="kick">Appendix</div><div class="title" id="ttl">The other locomotion variables</div></header>
+ <div id="cov">
+  <div class="lead">The deck showed four locomotion variables. These are the rest of the Locomotion Rating, each with a <b>poor walker</b> (Horse A) and a <b>good walker</b> (Horse B), both sold for over $200,000.</div>
+  <div class="cols"><div id="cs"><h4>SIDE VIEW</h4></div><div id="cr"><h4>REAR VIEW</h4></div></div>
+  <div class="leg"><b class="r">Horse A</b>: raced, never won. &nbsp;&nbsp; <b class="g">Horse B</b>: graded stakes winner.</div>
+ </div>
+ <div id="vars" class="hide">
+  <div class="vsub" id="sub"></div>
+  <div class="vbox" id="vbA"><span class="chip" id="chA">Horse A<span class="nm"></span><small></small></span></div>
+  <div class="vbox" id="vbB"><span class="chip" id="chB">Horse B<span class="nm"></span><small></small></span></div>
+  <div class="vbar" id="vbar"></div>
+ </div>
+ <div id="pg"></div>
+</div>
+<script src="data.js"></script>
+<script>
+(() => {
+const $ = (id) => document.getElementById(id), st = $("stage");
+function fit() { const s = Math.min(innerWidth / 1920, innerHeight / 1080); st.style.transform = `translate(${(innerWidth - 1920 * s) / 2}px,${(innerHeight - 1080 * s) / 2}px) scale(${s})`; }
+addEventListener("resize", fit); fit();
+const V = window.APX2, FIRST = 5;                     // the deck's variables are #1..#4
+// steps: 0 = cover, then 2 per variable (a: clips run; b: markers on the bar)
+const STEPS = [{ k: -1 }]; V.forEach((v, i) => { STEPS.push({ k: i, ph: "a" }); STEPS.push({ k: i, ph: "b" }); });
+// bar (= deck barSet)
+const TK = [{ q: 0.10, lab: "bottom 10%" }, { q: 0.5, lab: "average yearling" }, { q: 1, lab: "better", end: 1 }];
+$("vbar").innerHTML = `<div class="vt"></div>` + TK.map((t, i) => (t.end ? "" : `<div class="vtk" style="left:${75 + t.q * 1350}px"></div>`) +
+  `<div class="vtl${t.end ? " end" : ""}" style="left:${t.end ? 1425 : 75 + t.q * 1350}px">${t.lab}</div>`).join("") +
+  ["A", "B"].map((t) => `<div class="vph" id="vph${t}"></div><div class="vmk" id="vmk${t}">${t}</div>`).join("");
+const posQ = (q) => 75 + Math.max(0, Math.min(1, q)) * 1350;
+const frase = (v, p) => (p >= 50 ? `${v.word[0]} than ${Math.min(99, Math.round(p))}% of yearlings` : `${v.word[1]} than ${Math.min(99, Math.round(100 - p))}% of yearlings`);
+function barSet(v) {
+  const order = ["A", "B"].sort((a, b) => v[a].beats - v[b].beats), boxes = [];
+  order.forEach((tag, n) => {
+    const x = posQ(v[tag].beats / 100), ph = $("vph" + tag), mk = $("vmk" + tag);
+    mk.style.left = x + "px"; ph.textContent = frase(v, v[tag].beats);
+    const w = ph.offsetWidth || 9 * ph.textContent.length;
+    const l = n === 0 ? (x + 20 - w >= 75 ? x + 20 - w : Math.max(x - 20, 75)) : (x - 20 + w <= 1425 ? x - 20 : Math.min(x + 20, 1425) - w);
+    let top = 44; if (boxes.length && !(l >= boxes[0][1] + 30 || l + w <= boxes[0][0] - 30)) top -= 32;
+    boxes.push([l, l + w]); ph.style.left = l + "px"; ph.style.top = top + "px";
+  });
+}
+const barMk = (on) => ["A", "B"].forEach((t) => { $("vmk" + t).classList.toggle("on", on); $("vph" + t).classList.toggle("on", on); });
+// cover list
+V.forEach((v, i) => { const a = document.createElement("a"); a.innerHTML = `<span>#${FIRST + i}</span>${v.label}`; a.onclick = (e) => { e.stopPropagation(); go(1 + 2 * i); };
+  (v.view === "side" ? $("cs") : $("cr")).appendChild(a); });
+// videos (one pair per variable, kept in the DOM so they are buffered)
+const VID = {};
+for (const tag of ["A", "B"]) V.forEach((v, i) => {
+  const e = document.createElement("video"); e.src = `media/${v.key}_${tag}.mp4`; e.poster = `media/${v.key}_${tag}_poster.jpg`;
+  e.muted = true; e.loop = true; e.playsInline = true; e.preload = i < 2 ? "auto" : "metadata"; e.style.display = "none";
+  $("vb" + tag).appendChild(e); VID[tag + i] = e;
+});
+function title(t) { const e = $("ttl"); if (e.textContent === t) return; e.classList.add("swap"); setTimeout(() => { e.textContent = t; e.classList.remove("swap"); }, 350); }
+let cur = -1, curVar = -1;
+function go(n) {
+  if (n < 0) { location.href = "../#end"; return; }
+  n = Math.min(STEPS.length - 1, n);
+  const s = STEPS[n], prevVar = curVar; cur = n;
+  $("pg").textContent = n ? `${n} / ${STEPS.length - 1}` : "";
+  history.replaceState(null, "", n ? "#" + n : location.pathname);
+  if (s.k < 0) {
+    curVar = -1; $("cov").classList.remove("hide"); $("vars").classList.add("hide");
+    $("kick").textContent = "Appendix"; title("The other locomotion variables");
+    Object.values(VID).forEach((e) => e.pause()); return;
+  }
+  const v = V[s.k]; curVar = s.k;
+  $("cov").classList.add("hide"); $("vars").classList.remove("hide");
+  $("kick").textContent = `Appendix · ${v.view === "side" ? "Side" : "Rear"} view`; title(`#${FIRST + s.k} ${v.label}`);
+  $("sub").textContent = v.desc;
+  for (const tag of ["A", "B"]) {
+    V.forEach((_, i) => { const e = VID[tag + i], on = i === s.k; e.style.display = on ? "block" : "none"; if (!on && !e.paused) e.pause(); });
+    const e = VID[tag + s.k];
+    if (prevVar !== s.k || e.paused) { e.currentTime = 0; e.play().catch(() => {}); }
+    const ch = $("ch" + tag); ch.querySelector(".nm").textContent = " · " + v[tag].name; ch.querySelector("small").textContent = v[tag].who;
+    ch.classList.toggle("who", s.ph === "b");
+  }
+  // preload the next variable's clips
+  for (const tag of ["A", "B"]) { const nx = VID[tag + (s.k + 1)]; if (nx && nx.preload !== "auto") { nx.preload = "auto"; nx.load(); } }
+  barSet(v); barMk(false);
+  if (s.ph === "b") setTimeout(() => { if (cur === n) barMk(true); }, 250);
+}
+const next = () => go(cur + 1), prev = () => go(cur - 1);
+addEventListener("keydown", (e) => {
+  if (["ArrowRight", "PageDown", " ", "Enter"].includes(e.key)) { e.preventDefault(); next(); }
+  else if (["ArrowLeft", "PageUp", "Backspace"].includes(e.key)) { e.preventDefault(); prev(); }
+  else if (e.key === "Home") go(0);
+  else if (e.key === "f" || e.key === "F") { if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {}); else document.exitFullscreen(); }
+});
+addEventListener("click", (e) => { if (e.button === 0) next(); });
+addEventListener("contextmenu", (e) => { e.preventDefault(); prev(); });
+let T0 = null;
+addEventListener("touchstart", (e) => { const t = e.changedTouches[0]; T0 = { x: t.clientX, y: t.clientY }; }, { passive: true });
+addEventListener("touchend", (e) => {
+  if (!T0) return; const t = e.changedTouches[0], dx = t.clientX - T0.x, dy = t.clientY - T0.y; T0 = null; e.preventDefault();
+  if (Math.max(Math.abs(dx), Math.abs(dy)) > 40) { if (Math.abs(dx) >= Math.abs(dy) ? dx < 0 : dy < 0) next(); else prev(); return; }
+  if (t.clientX / innerWidth < 0.25) prev(); else next();
+}, { passive: false });
+go(+(location.hash.slice(1) || 0));
+})();
+</script></body></html>
