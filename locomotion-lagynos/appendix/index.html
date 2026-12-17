@@ -2,9 +2,9 @@
 <html lang="en"><head>
 <meta name="robots" content="noindex"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Walk of Fame · Appendix</title>
-<!-- 16/12/2026 (user): appendix v2 = the deck's variable slides for the 9 other variables: same layout (Horse A left, Horse B right,
-     960x800 clips with the live chart below, percentile bar), same two clicks per variable (clips run; then the markers on the bar).
-     Clips: comp_apendice\apx_<var>.py -> apx_v2\media; built into apx_site2\ by armar_apx_v2.py -->
+<!-- 17/12/2026 (user): appendix v3 = every variable like the deck's Long Hind Reach: strictly side-on clips with the body part's bones,
+     the clip stops at each measured moment and the measure is drawn on the horse, one bar per stride below; click = the bars collapse
+     to the horse's average; click = the percentile bar. Clips/events: comp_apendice\apx3_render.py; built by armar_apx_v3.py -->
 <style>
 @font-face{font-family:"CMU";src:url(fonts/cmunrm.woff);font-weight:400}
 @font-face{font-family:"CMU";src:url(fonts/cmunbx.woff);font-weight:700}
@@ -22,14 +22,14 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;font-family:"CMU"
 .vsub{position:absolute;left:84px;top:216px;width:1750px;font-size:27px;color:#333;transition:opacity .4s}
 .vbox{position:absolute;top:268px;width:800px;height:667px;overflow:hidden;border-radius:6px;box-shadow:0 6px 24px rgba(10,30,60,.12);background:#fff;transition:opacity .5s}
 #vbA{left:140px}#vbB{left:980px}
-.vbox video{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover}
+.vbox video{position:absolute;left:0;top:0;width:800px;height:450px;object-fit:cover}
+.vbox canvas{position:absolute;left:0;top:0;width:800px;height:667px}
 .chip{position:absolute;left:12px;top:10px;z-index:3;background:rgba(255,255,255,.94);color:var(--navy);font-weight:700;font-size:24px;padding:4px 12px;border-radius:6px;white-space:nowrap}
-.chip small{display:block;font-size:17px;font-weight:400;color:var(--mute);max-height:0;overflow:hidden;transition:max-height .5s var(--ease)}
-.chip.who small{max-height:30px}
-.chip .nm{font-weight:700;opacity:0;transition:opacity .5s}
-.chip.who .nm{opacity:1}
-/* percentile bar (= deck_v30.css .vbar) */
-.vbar{position:absolute;left:210px;top:938px;width:1500px;height:144px}
+.chip small{display:none;font-size:17px;font-weight:400;color:var(--mute)}
+.chip.who small{display:block}
+.chip .nm{font-weight:700;display:none}
+.chip.who .nm{display:inline}
+.vbar{position:absolute;left:210px;top:938px;width:1500px;height:144px;transition:opacity .4s}
 .vbar .vt{position:absolute;left:75px;top:88px;width:1350px;height:12px;border-radius:6px;background:linear-gradient(90deg,#d64840 0%,#e89628 50%,#40aa5a 100%)}
 .vbar .vtk{position:absolute;top:76px;width:4px;height:36px;margin-left:-2px;background:#1b2230}
 .vbar .vtl{position:absolute;top:118px;font-size:19px;color:#6b7385;white-space:nowrap;transform:translateX(-50%)}
@@ -39,14 +39,14 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;font-family:"CMU"
 .vbar .vmk.on{opacity:1;transform:none}
 .vbar .vph{position:absolute;top:44px;font-size:21px;font-weight:700;color:#1b2230;white-space:nowrap;opacity:0;transition:opacity .5s .25s}
 .vbar .vph.on{opacity:1}
-/* cover */
 #cov{position:absolute;inset:0;transition:opacity .5s}
 #cov .lead{position:absolute;left:84px;top:216px;width:1500px;font-size:30px;line-height:1.4;color:#333}
-#cov .cols{position:absolute;left:84px;top:350px;display:flex;gap:140px}
+#cov .cols{position:absolute;left:84px;top:330px;display:flex;gap:110px}
 #cov h4{margin:0 0 12px;font:700 19px Montserrat,Arial;letter-spacing:.16em;color:var(--mute)}
-#cov a{display:block;font-size:36px;line-height:1.6;color:var(--navy);cursor:pointer}
+#cov a{display:block;font-size:28px;line-height:1.55;color:var(--navy);cursor:pointer}
 #cov a:hover{color:#1f9d6b}
-#cov a span{color:var(--mute);font-size:26px;margin-right:12px}
+#cov a span{color:var(--mute);font-size:22px;margin-right:12px;display:inline-block;width:44px}
+#cov a em{color:var(--mute);font-size:21px;margin-left:8px}
 #cov .leg{position:absolute;left:84px;top:930px;font-size:26px;color:#333}
 #cov .leg b.r{color:#d64840}#cov .leg b.g{color:#1f9d6b}
 .hide{opacity:0;pointer-events:none}
@@ -62,8 +62,8 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;font-family:"CMU"
  </div>
  <div id="vars" class="hide">
   <div class="vsub" id="sub"></div>
-  <div class="vbox" id="vbA"><span class="chip" id="chA">Horse A<span class="nm"></span><small></small></span></div>
-  <div class="vbox" id="vbB"><span class="chip" id="chB">Horse B<span class="nm"></span><small></small></span></div>
+  <div class="vbox" id="vbA"><canvas id="cvA" width="960" height="800"></canvas><span class="chip" id="chA">Horse A<span class="nm"></span><small></small></span></div>
+  <div class="vbox" id="vbB"><canvas id="cvB" width="960" height="800"></canvas><span class="chip" id="chB">Horse B<span class="nm"></span><small></small></span></div>
   <div class="vbar" id="vbar"></div>
  </div>
  <div id="pg"></div>
@@ -74,15 +74,18 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;font-family:"CMU"
 const $ = (id) => document.getElementById(id), st = $("stage");
 function fit() { const s = Math.min(innerWidth / 1920, innerHeight / 1080); st.style.transform = `translate(${(innerWidth - 1920 * s) / 2}px,${(innerHeight - 1080 * s) / 2}px) scale(${s})`; }
 addEventListener("resize", fit); fit();
-const V = window.APX2, FIRST = 5;                     // the deck's variables are #1..#4
-// steps: 0 = cover, then 2 per variable (a: clips run; b: markers on the bar)
-const STEPS = [{ k: -1 }]; V.forEach((v, i) => { STEPS.push({ k: i, ph: "a" }); STEPS.push({ k: i, ph: "b" }); });
-// bar (= deck barSet)
+const V = window.APX3, FIRST = 5, RATE = 0.7, HOLD = 1.3;
+const HC = { A: "rgb(232,84,104)", B: "rgb(46,184,120)" }, INK = "#1b2230", ORO = "#e8b33a";
+const now = () => performance.now() / 1000, clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), lerp = (a, b, t) => a + (b - a) * t;
+const EOUT = (t) => 1 - Math.pow(1 - t, 3), EIO = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+// steps: cover, then 3 per variable (a: strides; avg: the average; b: the percentile bar)
+const STEPS = [{ k: -1 }]; V.forEach((v, i) => ["a", "avg", "b"].forEach((ph) => STEPS.push({ k: i, ph })));
+// ---------- percentile bar (= deck)
 const TK = [{ q: 0.10, lab: "bottom 10%" }, { q: 0.5, lab: "average yearling" }, { q: 1, lab: "better", end: 1 }];
-$("vbar").innerHTML = `<div class="vt"></div>` + TK.map((t, i) => (t.end ? "" : `<div class="vtk" style="left:${75 + t.q * 1350}px"></div>`) +
+$("vbar").innerHTML = `<div class="vt"></div>` + TK.map((t) => (t.end ? "" : `<div class="vtk" style="left:${75 + t.q * 1350}px"></div>`) +
   `<div class="vtl${t.end ? " end" : ""}" style="left:${t.end ? 1425 : 75 + t.q * 1350}px">${t.lab}</div>`).join("") +
   ["A", "B"].map((t) => `<div class="vph" id="vph${t}"></div><div class="vmk" id="vmk${t}">${t}</div>`).join("");
-const posQ = (q) => 75 + Math.max(0, Math.min(1, q)) * 1350;
+const posQ = (q) => 75 + clamp(q) * 1350;
 const frase = (v, p) => (p >= 50 ? `${v.word[0]} than ${Math.min(99, Math.round(p))}% of yearlings` : `${v.word[1]} than ${Math.min(99, Math.round(100 - p))}% of yearlings`);
 function barSet(v) {
   const order = ["A", "B"].sort((a, b) => v[a].beats - v[b].beats), boxes = [];
@@ -96,16 +99,114 @@ function barSet(v) {
   });
 }
 const barMk = (on) => ["A", "B"].forEach((t) => { $("vmk" + t).classList.toggle("on", on); $("vph" + t).classList.toggle("on", on); });
-// cover list
-V.forEach((v, i) => { const a = document.createElement("a"); a.innerHTML = `<span>#${FIRST + i}</span>${v.label}`; a.onclick = (e) => { e.stopPropagation(); go(1 + 2 * i); };
+// ---------- cover
+V.forEach((v, i) => { const a = document.createElement("a"); a.innerHTML = `<span>#${v.num}</span>${v.label} <em>${v.pair.toLowerCase()}</em>`; a.onclick = (e) => { e.stopPropagation(); go(1 + 3 * i); };
   (v.view === "side" ? $("cs") : $("cr")).appendChild(a); });
-// videos (one pair per variable, kept in the DOM so they are buffered)
+// ---------- clips (one pair per variable, kept in the DOM so they are buffered)
 const VID = {};
 for (const tag of ["A", "B"]) V.forEach((v, i) => {
   const e = document.createElement("video"); e.src = `media/${v.key}_${tag}.mp4`; e.poster = `media/${v.key}_${tag}_poster.jpg`;
-  e.muted = true; e.loop = true; e.playsInline = true; e.preload = i < 2 ? "auto" : "metadata"; e.style.display = "none";
-  $("vb" + tag).appendChild(e); VID[tag + i] = e;
+  e.muted = true; e.playsInline = true; e.preload = i < 2 ? "auto" : "metadata"; e.style.display = "none";
+  $("vb" + tag).insertBefore(e, $("cv" + tag)); VID[tag + i] = e;
 });
+// ---------- player with stops at the measured moments (= deck plStart / plTick)
+const PL = { A: null, B: null };
+function plStart(tag, v) {
+  const c = v[tag].clip, e = VID[tag + V.indexOf(v)];
+  PL[tag] = { v: e, c, k: 0, st: "play", last: null, holdT: 0, lastT: 0, bars: [], col: null };
+  e.currentTime = 0.5 / c.fps; e.playbackRate = RATE; e.play().catch(() => {});
+}
+function plTick(tag) {
+  const p = PL[tag]; if (!p) return;
+  if (p.st === "hold") { if (now() >= p.holdT) { p.st = "play"; p.v.playbackRate = RATE; p.v.play().catch(() => {}); } return; }
+  if (p.st !== "play") return;
+  const f = p.v.currentTime * p.c.fps - 0.5, e = p.c.events[p.k];
+  if (e && f >= e.f - 0.5) {
+    p.v.pause(); p.v.currentTime = (Math.max(0, Math.round(e.f)) + 0.5) / p.c.fps;
+    p.st = "hold"; p.holdT = now() + HOLD; p.last = e; p.lastT = now();
+    if (p.bars.length < p.c.events.length && !p.bars.some((b) => b.i === p.k)) p.bars.push({ i: p.k, t0: now() });
+    p.k++; return;
+  }
+  if (f >= p.c.n - 1.5 || p.v.ended) { p.k = 0; p.last = null; p.v.currentTime = 0.5 / p.c.fps; p.v.play().catch(() => {}); }
+}
+// ---------- drawing
+function txt(cx, s, x, y, size, col, align = "left", w = 700, outline = null) {
+  cx.font = `${w} ${size}px "CMU", Georgia, serif`; cx.textAlign = align; cx.textBaseline = "alphabetic";
+  if (outline) { cx.lineWidth = Math.max(2, size / 6); cx.strokeStyle = outline; cx.lineJoin = "round"; cx.strokeText(s, x, y); }
+  cx.fillStyle = col; cx.fillText(s, x, y);
+}
+function line(cx, x0, y0, x1, y1, col, w, dash) { cx.strokeStyle = col; cx.lineWidth = w; cx.lineCap = "round"; cx.setLineDash(dash ? [12, 9] : []); cx.beginPath(); cx.moveTo(x0, y0); cx.lineTo(x1, y1); cx.stroke(); cx.setLineDash([]); }
+const fmt = (v, x) => (v.unit === "" ? "" : v.unit === "°" ? `${Math.round(x)}°` : v.unit === "%" ? `${Math.round(x)}%` : x.toFixed(v.dec || 0) + (v.unit || ""));
+const shown = (v, tag, i) => v[tag].clip.events[i].val * v[tag].k;      // stride values rescaled so their mean = the horse's value
+const wd = (v, x) => (Math.abs(x - v.typ) < 1e-9 ? "average" : (x < v.typ) === (v.better === "low") ? v.bw[0] : v.bw[1]);
+const RX0 = 70, RX1 = 930, RROW = [742, 690, 638], RH = 38, RAVG_Y = 690, RAVG_H = 118;
+function drawBox(tag) {
+  const cv = $("cv" + tag), cx = cv.getContext("2d"), p = PL[tag]; cx.clearRect(0, 0, 960, 800);
+  if (!p || curVar < 0) return;
+  const v = V[curVar], col = HC[tag];
+  // the measure on the clip while stopped (fading after)
+  const e = p.last, al = e ? (p.st === "hold" ? 1 : clamp(1 - (now() - p.holdT) / 0.5)) : 0;
+  if (al > 0.01) {
+    cx.save(); cx.globalAlpha = al;
+    const prims = (T, z) => { for (const q of e.prims) {
+      if (q[0] === "line") { const [a, b] = T(q[1], q[2]), [c, d] = T(q[3], q[4]); line(cx, a, b, c, d, q[5], q[6] * z, q[7]); }
+      else if (q[0] === "arc") { const [a, b] = T(q[1], q[2]); cx.strokeStyle = q[6]; cx.lineWidth = q[7] * z; cx.beginPath(); cx.arc(a, b, q[3] * (z > 1 ? ZK : 1), q[4], q[5]); cx.stroke(); }
+      else if (q[0] === "text" && z === 1) txt(cx, q[1], q[2], q[3], q[4], q[5], q[6] || "center", 800, "rgba(20,20,20,.9)");
+      else if (q[0] === "ring" && z === 1) { cx.strokeStyle = col; cx.lineWidth = 3; cx.beginPath(); cx.arc(q[1], q[2], q[3], 0, 6.2832); cx.stroke(); }
+    } };
+    let ZK = 1;
+    if (e.zoom && p.st === "hold") {
+      // magnifier (top right of the clip): the paused frame around the measured joint, the measure drawn large on it
+      const [zx, zy, zr] = e.zoom, IR = 175, ICX = 960 - IR - 22, ICY = IR + 22, vid = PL[tag].v; ZK = IR / zr;
+      const T = (x, y) => [ICX + (x - zx) * ZK, ICY + (y - zy) * ZK];
+      cx.strokeStyle = "rgba(255,255,255,.85)"; cx.lineWidth = 2; cx.setLineDash([6, 6]); cx.beginPath(); cx.moveTo(zx, zy); cx.lineTo(ICX - IR * 0.7, ICY + IR * 0.7); cx.stroke(); cx.setLineDash([]);
+      cx.save(); cx.beginPath(); cx.arc(ICX, ICY, IR, 0, 6.2832); cx.clip();
+      const sx = vid.videoWidth / 960;
+      cx.drawImage(vid, (zx - zr) * sx, (zy - zr) * sx, 2 * zr * sx, 2 * zr * sx, ICX - IR, ICY - IR, 2 * IR, 2 * IR);
+      prims(T, 1.6); cx.restore();
+      cx.strokeStyle = "#fff"; cx.lineWidth = 6; cx.beginPath(); cx.arc(ICX, ICY, IR, 0, 6.2832); cx.stroke();
+      cx.strokeStyle = col; cx.lineWidth = 3; cx.beginPath(); cx.arc(ICX, ICY, IR + 4, 0, 6.2832); cx.stroke();
+      txt(cx, fmt(v, e.val * v[tag].k), ICX, ICY + IR + 46, 44, ORO, "center", 800, "rgba(20,20,20,.9)");
+      ZK = 1; prims((x, y) => [x, y], 1);
+    } else {
+      prims((x, y) => [x, y], 1);
+      if (e.lab) txt(cx, fmt(v, e.val * v[tag].k), e.lab[0], e.lab[1], 38, ORO, "center", 800, "rgba(20,20,20,.9)");
+    }
+    cx.restore();
+  }
+  // the chart
+  cx.fillStyle = "#fff"; cx.fillRect(0, 540, 960, 260);
+  const X = (x) => RX0 + (RX1 - RX0) * clamp((x - v.lo) / (v.hi - v.lo));
+  line(cx, RX0, 560, RX0, 790, INK, 3); line(cx, RX1, 560, RX1, 790, INK, 3);
+  txt(cx, v.ends[0], RX0 - 6, 790, 19, "#6b7385", "right"); txt(cx, v.ends[1], RX1 - 6, 790, 19, "#6b7385", "right");
+  const tx = X(v.typ); cx.strokeStyle = "#8a909c"; line(cx, tx, 576, tx, 790, "#8a909c", 2, true);
+  txt(cx, "average yearling", tx, 570, 20, "#5b6375", "center");
+  const ce = p.col === null ? 0 : EIO(clamp((now() - p.col) / 1.0)), m = v[tag].avg;
+  for (const b of p.bars) {
+    const k = b.i, g = EOUT(clamp((now() - b.t0) / 0.6)), val = lerp(shown(v, tag, k), m, ce);
+    const yc = lerp(RROW[k], RAVG_Y, ce), h = lerp(RH, RAVG_H, ce), a = k === 1 ? 1 : 1 - clamp((ce - 0.75) / 0.25);
+    if (a <= 0.01) continue;
+    const x0 = X(v.lo), x1 = x0 + (X(val) - x0) * g;
+    cx.globalAlpha = a; cx.fillStyle = col; cx.beginPath(); cx.roundRect ? cx.roundRect(x0, yc - h / 2, x1 - x0, h, 5) : cx.rect(x0, yc - h / 2, x1 - x0, h); cx.fill();
+    if (g > 0.95 && !(ce > 0.9 && k !== 1)) {
+      // the value inside the bar's end; "more / less ... than average" inside when it fits, else just after the bar
+      const big = ce > 0.9, fs = big ? 32 : 22, y = yc + (big ? 12 : 8), x = big ? m : val;
+      const num = fmt(v, x), words = wd(v, x);
+      cx.font = `800 ${fs}px "CMU", Georgia, serif`;
+      const wn = cx.measureText(num).width, ww = cx.measureText(words).width;
+      // inside only when every bar of this horse has room for it (same place on the three bars)
+      const minV = big ? x : Math.min(...v[tag].clip.events.map((_, i) => shown(v, tag, i))), room = X(minV) - x0 - (big ? 0 : 90);
+      txt(cx, num, x1 - 12, y, fs, "#fff", "right", 800);
+      if (ww + wn + 40 < room) txt(cx, words, x1 - 12 - wn - 18, y, fs, "#fff", "right", 800);
+      else txt(cx, words, x1 + 14, y, fs, INK, "left", 800);
+      if (!big && ce < 0.5) txt(cx, `stride ${k + 1}`, x0 + 12, yc + 7, 19, "rgba(255,255,255,.95)", "left", 700);
+    }
+    cx.globalAlpha = 1;
+  }
+}
+function frame() { for (const t of ["A", "B"]) { plTick(t); drawBox(t); } requestAnimationFrame(frame); }
+requestAnimationFrame(frame);
+// ---------- steps
 function title(t) { const e = $("ttl"); if (e.textContent === t) return; e.classList.add("swap"); setTimeout(() => { e.textContent = t; e.classList.remove("swap"); }, 350); }
 let cur = -1, curVar = -1;
 function go(n) {
@@ -117,24 +218,26 @@ function go(n) {
   if (s.k < 0) {
     curVar = -1; $("cov").classList.remove("hide"); $("vars").classList.add("hide");
     $("kick").textContent = "Appendix"; title("The other locomotion variables");
-    Object.values(VID).forEach((e) => e.pause()); return;
+    Object.values(VID).forEach((e) => e.pause()); PL.A = PL.B = null; return;
   }
   const v = V[s.k]; curVar = s.k;
   $("cov").classList.add("hide"); $("vars").classList.remove("hide");
-  $("kick").textContent = `Appendix · ${v.view === "side" ? "Side" : "Rear"} view`; title(`#${FIRST + s.k} ${v.label}`);
+  $("kick").textContent = `Appendix · ${v.view === "side" ? "Side" : "Rear"} view · ${v.pair}`; title(`#${v.num} ${v.label}`);
   $("sub").textContent = v.desc;
   for (const tag of ["A", "B"]) {
     V.forEach((_, i) => { const e = VID[tag + i], on = i === s.k; e.style.display = on ? "block" : "none"; if (!on && !e.paused) e.pause(); });
-    const e = VID[tag + s.k];
-    if (prevVar !== s.k || e.paused) { e.currentTime = 0; e.play().catch(() => {}); }
+    if (prevVar !== s.k || !PL[tag]) plStart(tag, v);
+    const p = PL[tag], all = v[tag].clip.events.map((_, i) => ({ i, t0: -99 }));
+    if (s.ph === "a") { if (prevVar !== s.k) { p.bars = []; } p.col = null; }
+    else { if (p.bars.length < all.length) p.bars = all; p.col = s.ph === "avg" && prevVar === s.k && STEPS[n - 1] && STEPS[n - 1].ph === "a" ? now() + 0.15 : -99; }
     const ch = $("ch" + tag); ch.querySelector(".nm").textContent = " · " + v[tag].name; ch.querySelector("small").textContent = v[tag].who;
     ch.classList.toggle("who", s.ph === "b");
   }
-  // preload the next variable's clips
   for (const tag of ["A", "B"]) { const nx = VID[tag + (s.k + 1)]; if (nx && nx.preload !== "auto") { nx.preload = "auto"; nx.load(); } }
   barSet(v); barMk(false);
   if (s.ph === "b") setTimeout(() => { if (cur === n) barMk(true); }, 250);
 }
+window.__apx = { go };
 const next = () => go(cur + 1), prev = () => go(cur - 1);
 addEventListener("keydown", (e) => {
   if (["ArrowRight", "PageDown", " ", "Enter"].includes(e.key)) { e.preventDefault(); next(); }
